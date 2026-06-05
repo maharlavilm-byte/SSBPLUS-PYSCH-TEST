@@ -1,0 +1,62 @@
+length*5;
+let opi = Math.round((totalScore/maxScore)*100);
+
+document.getElementById("opi").innerHTML = opi+"%";
+
+const dashboard = document.getElementById("dashboard");
+dashboard.innerHTML="";
+
+for(let key in olqs){
+
+if(olqs[key].length>0){
+
+let avg =
+olqs[key].reduce((a,b)=>a+b,0)
+/
+olqs[key].length;
+
+let percent = Math.round((avg/5)*100);
+
+dashboard.innerHTML += `
+<div class="card">
+<strong>${key}</strong>
+<div class="score-bar">
+<div class="fill" style="width:${percent}%"></div>
+</div>
+${percent}%
+</div>
+`;
+
+}
+
+}
+
+let recommendation="";
+
+if(opi>=80){
+recommendation =
+"Highly Recommended for SSB Preparation. Strong Officer Like Qualities detected.";
+}
+else if(opi>=60){
+recommendation =
+"Moderate Potential. Requires improvement in selected OLQs.";
+}
+else{
+recommendation =
+"Significant personality development and OLQ enhancement required.";
+}
+
+document.getElementById("recommendation").innerHTML = recommendation;
+
+document.getElementById("result").style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:'smooth'
+});
+
+}
+</script>
+
+</body>
+</html>
